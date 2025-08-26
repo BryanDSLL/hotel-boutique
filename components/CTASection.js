@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Image from 'next/image';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -41,9 +42,11 @@ const CTASection = () => {
     >
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
-        <img
+        <Image
           src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop"
           alt="Mountain silhouette"
+          width={1920}
+          height={1080}
           className="w-full h-full object-cover"
         />
       </div>
@@ -89,7 +92,7 @@ const CTASection = () => {
               <svg className="w-8 h-8 mb-3 text-gold-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              <p className="font-lato font-medium">reservas@serenitylodge.com</p>
+              <p className="font-lato font-medium">reservas@hotelboutique.com</p>
             </div>
             
             <div className="flex flex-col items-center">
@@ -97,7 +100,7 @@ const CTASection = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <p className="font-lato font-medium">Serra da Mantiqueira, SP</p>
+              <p className="font-lato font-medium">Teresópolis, RJ</p>
             </div>
           </div>
         </div>

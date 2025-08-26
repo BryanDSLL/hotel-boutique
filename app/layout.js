@@ -1,15 +1,32 @@
 import './globals.css';
-import { Inter, Playfair_Display, Lato } from 'next/font/google';
+import localFont from 'next/font/local';
 
-const inter = Inter({ subsets: ['latin'] });
-const playfair = Playfair_Display({ 
-  subsets: ['latin'],
-  variable: '--font-playfair'
+const inter = localFont({
+  src: '../public/fonts/Inter-Variable.woff2',
+  variable: '--font-inter',
 });
-const lato = Lato({ 
-  subsets: ['latin'],
-  weight: ['300', '400', '700'],
-  variable: '--font-lato'
+
+const playfair = localFont({
+  src: '../public/fonts/PlayfairDisplay-Variable.woff2',
+  variable: '--font-playfair',
+});
+
+const lato = localFont({
+  src: [
+    {
+      path: '../public/fonts/Lato-Light.woff2',
+      weight: '300',
+    },
+    {
+      path: '../public/fonts/Lato-Regular.woff2',
+      weight: '400',
+    },
+    {
+      path: '../public/fonts/Lato-Bold.woff2',
+      weight: '700',
+    },
+  ],
+  variable: '--font-lato',
 });
 
 export const metadata = {
@@ -19,7 +36,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt" className={`${playfair.variable} ${lato.variable}`}>
+    <html lang="pt" className={`${inter.variable} ${playfair.variable} ${lato.variable}`}>
       <body className={`${inter.className} font-lato`}>{children}</body>
     </html>
   );
